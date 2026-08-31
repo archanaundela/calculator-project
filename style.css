@@ -1,0 +1,321 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #ffe4ec,
+        #e5f4ff,
+        #f3e8ff,
+        #fff1d6
+    );
+}
+
+/* =========================
+   MOVING BUBBLES
+========================= */
+
+.bubbles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.bubbles span {
+    position: absolute;
+    bottom: -150px;
+    display: block;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+
+    animation: bubbleMove linear infinite;
+}
+
+/* Different bubbles */
+
+.bubbles span:nth-child(1) {
+    width: 80px;
+    height: 80px;
+    left: 8%;
+    animation-duration: 12s;
+}
+
+.bubbles span:nth-child(2) {
+    width: 35px;
+    height: 35px;
+    left: 20%;
+    animation-duration: 8s;
+    animation-delay: 2s;
+}
+
+.bubbles span:nth-child(3) {
+    width: 120px;
+    height: 120px;
+    left: 35%;
+    animation-duration: 15s;
+    animation-delay: 1s;
+}
+
+.bubbles span:nth-child(4) {
+    width: 50px;
+    height: 50px;
+    left: 50%;
+    animation-duration: 10s;
+    animation-delay: 3s;
+}
+
+.bubbles span:nth-child(5) {
+    width: 90px;
+    height: 90px;
+    left: 65%;
+    animation-duration: 13s;
+}
+
+.bubbles span:nth-child(6) {
+    width: 40px;
+    height: 40px;
+    left: 75%;
+    animation-duration: 9s;
+    animation-delay: 2s;
+}
+
+.bubbles span:nth-child(7) {
+    width: 100px;
+    height: 100px;
+    left: 88%;
+    animation-duration: 14s;
+}
+
+.bubbles span:nth-child(8) {
+    width: 55px;
+    height: 55px;
+    left: 45%;
+    animation-duration: 11s;
+    animation-delay: 4s;
+}
+
+.bubbles span:nth-child(9) {
+    width: 70px;
+    height: 70px;
+    left: 15%;
+    animation-duration: 16s;
+    animation-delay: 5s;
+}
+
+.bubbles span:nth-child(10) {
+    width: 45px;
+    height: 45px;
+    left: 58%;
+    animation-duration: 7s;
+    animation-delay: 1s;
+}
+
+@keyframes bubbleMove {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-50vh) translateX(40px) scale(1.1);
+    }
+
+    100% {
+        transform: translateY(-120vh) translateX(-40px) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   CALCULATOR
+========================= */
+
+.calculator {
+    width: 360px;
+    padding: 25px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+
+    border: 2px solid rgba(255, 255, 255, 0.8);
+
+    box-shadow:
+        0 25px 50px rgba(150, 120, 180, 0.25),
+        inset 0 1px 5px rgba(255, 255, 255, 0.8);
+
+    animation: calculatorAppear 0.8s ease;
+}
+
+@keyframes calculatorAppear {
+    from {
+        transform: translateY(40px) scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.title h1 {
+    color: #76558f;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.title p {
+    color: #a27db8;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* =========================
+   DISPLAY
+========================= */
+
+.display {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+
+    padding: 12px 15px;
+    margin-bottom: 20px;
+
+    box-shadow:
+        inset 0 4px 10px rgba(120, 100, 150, 0.1);
+}
+
+#history {
+    height: 20px;
+    text-align: right;
+    font-size: 13px;
+    color: #a58ab5;
+}
+
+#display {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    text-align: right;
+
+    font-size: 36px;
+    font-weight: 600;
+    color: #59476b;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 58px;
+
+    border: none;
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.9);
+
+    color: #685574;
+    font-size: 20px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 12px rgba(130, 100, 160, 0.12);
+
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.03);
+
+    box-shadow:
+        0 10px 18px rgba(130, 100, 160, 0.2);
+}
+
+button:active {
+    transform: scale(0.92);
+}
+
+/* Special buttons */
+
+.special {
+    color: #d36d91;
+    background: #fff0f5;
+}
+
+/* Operators */
+
+.operator {
+    background: #eee3ff;
+    color: #8054a6;
+}
+
+/* Equals */
+
+.equals {
+    background: #d9c1f0;
+    color: white;
+}
+
+/* Zero */
+
+.zero {
+    grid-column: span 2;
+}
+
+/* Mobile */
+
+@media (max-width: 420px) {
+
+    .calculator {
+        width: 92%;
+        padding: 20px;
+    }
+
+    button {
+        height: 54px;
+    }
+
+    #display {
+        font-size: 30px;
+    }
+}
